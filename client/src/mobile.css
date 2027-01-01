@@ -1,0 +1,39 @@
+@media (max-width: 1050px) {
+  .split { grid-template-columns: 100% }
+  .split form { max-width: 540px }
+}
+@media (max-width: 850px) {
+  .layout { display: block }
+  aside { height: auto; position: static; flex-direction: row; flex-wrap: wrap; border: none; border-bottom: var(--border); align-items: center }
+  aside .brand { border: none; padding: 12px 16px; gap: 8px }
+  footer { display: flex; margin: 0 4px 0 auto; border: none; padding: 0; align-items: center; font-size: 12px }
+  footer div { padding: 0; max-width: 32vw }
+  footer small, footer span, nav:has(a:only-child) { display: none }
+  footer button { width: 44px; height: 44px }
+  nav { order: 3; flex-direction: row; width: 100%; padding-top: 0 }
+  nav a { flex: 1; justify-content: center }
+  main { padding: 24px 16px }
+}
+@media (max-width: 660px) {
+  h1, h2 { font-size: 18px; line-height: 24px }
+  .stack { gap: 16px }
+  .pad { padding: 16px }
+  .mobile { display: inline }
+  .panel:has(table) { border: 0; background: none }
+  table, tbody { display: grid; gap: 8px; grid-template-columns: minmax(0,1fr) }
+  thead { display: none }
+  tr { display: grid; padding: 16px; background: white; border: var(--border); border-radius: 6px; gap: 4px; min-width: 0 }
+  td { padding: 0; border: none }
+  .dates tr { grid-template-columns: 1fr 1fr }
+  .dates td:first-child { font-size: 12px; font-weight: 500; color: var(--green) }
+  .dates td:nth-child(2) { grid-row: 2; grid-column: 1 / -1 }
+  .dates td:last-child { text-align: right }
+  .dates .tag { padding: 0; background: none }
+  .catalog tr { grid-template-columns: auto 1fr auto; align-items: center; gap: 12px }
+  .catalog td:first-child { width: 100%; grid-column: 1 / -1 }
+  .catalog td { font-size: 12px }
+  .summary { align-items: start }
+  .cover { width: 70px; height: 46px }
+  input, textarea, select { font-size: 16px }
+  button, .button { min-height: 42px; padding: 8px 12px }
+}
