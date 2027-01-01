@@ -1,0 +1,20 @@
+{
+  "name": "lecture-desk-api",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "seed": "node --env-file=.env src/seed.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.0.0"
+  },
+  "devDependencies": { "mongodb-memory-server-core": "^11.0.0" },
+  "overrides": { "mongodb-memory-server-core": { "mongodb": "7.10.1" } }
+}
