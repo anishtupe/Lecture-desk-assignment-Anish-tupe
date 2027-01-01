@@ -5,7 +5,8 @@
   "engines": { "node": ">=22.12" },
   "scripts": {
     "start": "node --env-file-if-exists=.env src/index.js",
-    "seed": "node --env-file=.env src/seed.js",
+    "seed": "node --env-file-if-exists=.env src/seed.js",
+    "export": "node --env-file-if-exists=.env src/export.js",
     "test": "node --test"
   },
   "dependencies": {

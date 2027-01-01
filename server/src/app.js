@@ -10,6 +10,10 @@ export function createApp({ secret, origin }) {
   const app = express()
   app.locals.secret = secret
   app.use(cors({ origin }))
+  app.get('/api/health', (req, res) => {
+    const ready = User.db.readyState === 1
+    res.status(ready ? 200 : 503).json({ status: ready ? 'ok' : 'unavailable' })
+  })
   app.use(express.json({ limit: '3mb' }))
   app.post('/api/auth/login', login)
   app.use('/api/courses', requireRole('admin'), courses)

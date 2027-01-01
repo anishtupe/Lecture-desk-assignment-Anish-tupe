@@ -12,6 +12,7 @@ const accounts = [
 export async function seedAccounts(password) {
   for (const [name, login] of accounts) {
     const email = login + '@lecturedesk.test'
+    if (await User.exists({ email })) continue
     const role = login === 'admin' ? 'admin' : 'instructor'
     const passwordHash = await bcrypt.hash(password, 12)
     await User.updateOne({ email }, {
